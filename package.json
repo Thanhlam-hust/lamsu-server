@@ -4,7 +4,12 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node swagger.js && node server.js"
+    "build": "node swagger.js",
+    "start": "node swagger.js && node server.js",
+    "start:prod": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "keywords": [],
   "author": "",
