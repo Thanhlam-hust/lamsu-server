@@ -140,11 +140,20 @@ const register = async (req, res, next) => {
             branchId,
             tableId
         });
+
+        let access_token = null;
+        let refresh_token = null;
+        if (!tokenData) {
+            const tokens = await authService.issueTokens(newUser);
+            access_token = tokens.access_token;
+            refresh_token = tokens.refresh_token;
+        }
+
         new SuccessResponse({
             message: 'Đăng ký tài khoản thành công',
             data: newUser,
-            access_token: null,
-            refresh_token: null
+            access_token,
+            refresh_token
         }).send(res);
 
     } catch (error) {

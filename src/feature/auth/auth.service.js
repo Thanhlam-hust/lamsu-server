@@ -114,6 +114,21 @@ const register = async ({
     return newUser;
 };
 
+const issueTokens = async (user) => {
+    const payload = {
+        idUser: user._id,
+        role: user.role,
+        branchId: user.branchId,
+        tableId: user.tableId
+    };
+    const JWT_SECRET = process.env.JWT_SECRET || 'lamsu_secret';
+    const access_token = jwt.sign(payload, JWT_SECRET, { expiresIn: '1h' });
+    const refresh_token = jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+    user.refreshToken = refresh_token;
+    await user.save();
+    return { access_token, refresh_token };
+};
+
 const login = async ({ account, email, username, password }) => {
     const loginIdentifier = account || username || email;
     const user = await Auth.findOne({
@@ -321,6 +336,7 @@ const refreshToken = async ({ refresh_token }) => {
 
 module.exports = {
     register,
+    issueTokens,
     login,
     resetPassword,
     updateInformation,
